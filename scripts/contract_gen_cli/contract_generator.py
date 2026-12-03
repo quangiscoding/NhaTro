@@ -13,7 +13,8 @@ def format_date(val):
     val_clean = val_str.split()[0]
     
     try:
-        parsed_dt = pd.to_datetime(val_clean, dayfirst=False)
+        # Đổi dayfirst=True để nhận diện đúng DD/MM/YYYY
+        parsed_dt = pd.to_datetime(val_clean, dayfirst=True)
         return parsed_dt.strftime('%d/%m/%Y')
     except Exception:
         return val_clean
